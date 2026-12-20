@@ -13,21 +13,21 @@ Kaarsenshop voor Nga Nguyen (@meltystudio.nl op Instagram). Single-page marketin
 ## Bestandsstructuur
 ```
 src/
-  App.jsx       — alle componenten + logica (~846 regels)
+  App.jsx       — alle componenten + logica (~700 regels)
   App.css       — alle stijlen
   index.css     — globale reset / body
-  assets/       — meltystudio1-16.jpeg, 2x mp4-video, logo, SVG's
+  assets/       — meltystudio1-20.jpeg, 2x mp4-video, gif, logo, SVG's
 ```
 
 ## Secties op de pagina
 | Sectie | ID | Status |
 |--------|----|--------|
 | Navbar (sticky, hamburger mobiel) | — | Compleet |
-| Hero (roterende fotostapel, 10s interval) | — | Compleet |
+| Hero (tekst in het midden, foto links en rechts) | — | Compleet |
 | About (polaroid-foto's + stats) | `#about` | Compleet |
-| Galerij (horizontaal drag + lightbox) | `#gallery` | Compleet |
+| Galerij (ronde foto's + lightbox, "meer laden") | `#gallery` | Compleet |
 | Workshops (3 kaarten) | `#workshops` | UI klaar, knop doet niets |
-| Video / Instagram-link | `#video` | Compleet |
+| Instagram (fotostrip + link) | `#video` | Compleet |
 | Shop (6 productkaarten) | `#shop` | UI klaar, geen winkelwagen |
 | FAQ (accordion, 6 vragen) | `#faq` | Compleet |
 | Newsletter / Contact (e-mail) | `#contact` | Formulier zonder backend |
@@ -35,22 +35,24 @@ src/
 
 ## CSS design tokens (`:root`)
 ```
---cream: #FFF8F0   --peach: #FFF0E8   --coral: #E8875A
---gold: #F5C842    --lilac: #C8A2C8   --sage: #A8C5A0
---pink: #FFAAA5    --text: #3D2B1F    --text-light: #8B6B5B
---radius: 20px     --shadow: 0 8px 32px rgba(61,43,31,0.08)
+--cream: #FFF8F1   --blush: #FCE9E6   (sectie-achtergronden, om en om)
+--cocoa: #5B3A29   --rose: #E8798F    --rose-deep: #B5475F   --rose-soft: #FBD5DB
+--butter: #FBE5A2  --mint: #C5E6D4    --lilac: #D6C6EC       --apricot: #F9CFAE
+--text: #4A3024    --text-light: #87675A
+--radius: 28px     --shadow: 0 10px 30px rgba(91,58,41,0.09)
 ```
+Koppen: Fraunces (zachte serif, past bij het logo). Lopende tekst: Nunito.
+Kleuren komen uit het logo (chocoladebruin, roze) en de kaarsen (pastels).
+Secties worden gescheiden door een druip-rand (`.drip`), geen golven.
 
 ## Componenten
-- `Candle` — CSS kaars-animatie
-- `HeroStack` — roterende fotostapel (useState + setInterval)
-- `ScrollBear` — beer die meebeweegt met scroll (IntersectionObserver)
-- `Lightbox` — fullscreen fotoviewer (Escape-toets sluit)
-- `PhotoGallery` — horizontale scroll met muisdrag, momentum en dots
+- `Icon` — getekende lijn-iconen (vervangt emoji in de interface)
+- `ScrollBear` — beer die meebeweegt met scroll
+- `GalleryLightbox` — fotoviewer die uit de aangeklikte foto groeit (Escape sluit)
+- `PhotoGrid` — ronde galerijfoto's met "meer laden"
 - `FaqItem` — accordion item (open/dicht)
-- `WorkshopCard` — kaart met datum/prijs/spots
-- `ProductCard` — productkaart met like-knop (alleen visueel)
-- `Sparkles` — achtergrondanimatie
+- `WorkshopCard` — kaart met datum/prijs/plekken
+- `ProductCard` — productkaart met foto en like-knop (alleen visueel)
 
 ## Wat er nog niet is (toekomstige features)
 - **Winkelwagen** — geen cart state, geen totaal, geen checkout
